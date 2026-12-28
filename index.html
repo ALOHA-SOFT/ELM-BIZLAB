@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="이룸경영연구소 홈페이지 리뉴얼 제안. 새 메인 화면, 고객지원, 보안, 도메인 이전과 운영 혜택을 확인하세요.">
+  <meta name="theme-color" content="#0b1b2b">
+  <title>이룸경영연구소 | 홈페이지 리뉴얼 제안</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #0b1b2b;
+      --blue: #2767a5;
+      --teal: #287e80;
+      --ink: #203040;
+      --muted: #5d7082;
+      --line: #dce5ed;
+      --paper: #f4f7fa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #f2b84b; outline-offset: 4px; }
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      z-index: 10;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--navy);
+    }
+    .skip-link:focus { top: 12px; }
+    .site-header {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 2;
+      padding: 24px;
+    }
+    .header-inner {
+      display: flex;
+      max-width: 1180px;
+      align-items: center;
+      justify-content: space-between;
+      margin: auto;
+    }
+    .brand img { display: block; width: 210px; height: auto; }
+    .header-label {
+      color: #d1deea;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: min(820px, 100vh);
+      min-height: min(820px, 100svh);
+      overflow: hidden;
+      place-items: center;
+      padding: 130px 24px 88px;
+      background:
+        radial-gradient(ellipse at 50% 100%, #287e8055 0, transparent 42%),
+        linear-gradient(135deg, #0b1b2b, #102f4d 58%, #153f54);
+      color: #fff;
+      text-align: center;
+      isolation: isolate;
+    }
+    .hero::before, .hero::after {
+      position: absolute;
+      z-index: -1;
+      border: 1px solid #c1e0ee22;
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .hero::before {
+      width: min(76vw, 900px);
+      aspect-ratio: 1;
+      transform: translateY(12%);
+      box-shadow: 0 0 0 60px #c1e0ee08, 0 0 0 120px #c1e0ee05;
+    }
+    .hero::after {
+      width: min(52vw, 620px);
+      aspect-ratio: 1;
+      transform: translateY(12%);
+    }
+    .hero-content { width: min(100%, 900px); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      border: 1px solid #ffffff35;
+      border-radius: 30px;
+      background: #ffffff0c;
+      color: #d6eafa;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .13em;
+    }
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #75d2c6;
+      box-shadow: 0 0 14px #75d2c6;
+      content: "";
+    }
+    h1 {
+      margin: 30px 0 17px;
+      font-size: clamp(42px, 7.4vw, 82px);
+      font-weight: 900;
+      letter-spacing: -.065em;
+      line-height: 1.12;
+    }
+    h1 span { color: #9cd5e7; }
+    .hero-copy {
+      max-width: 650px;
+      margin: 0 auto;
+      color: #d1deea;
+      font-size: clamp(17px, 2vw, 20px);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 34px;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 23px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 900;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary {
+      background: #fff;
+      color: #10243a;
+      box-shadow: 0 10px 28px #0003;
+    }
+    .button-primary:hover { background: #e8f4f8; }
+    .button-quiet {
+      border-color: #ffffff50;
+      background: #ffffff0c;
+      color: #fff;
+    }
+    .button-quiet:hover { background: #ffffff1c; border-color: #fff; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 24px;
+      margin-top: 42px;
+      color: #cad8e3;
+      font-size: 13px;
+    }
+    .hero-meta strong { color: #fff; font-weight: 900; }
+    .scroll-cue {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      color: #c7d9e6;
+      font-size: 11px;
+      letter-spacing: .15em;
+      transform: translateX(-50%);
+    }
+    .overview {
+      padding: 76px 24px 82px;
+      background: #fff;
+    }
+    .container { width: min(100%, 1120px); margin: auto; }
+    .section-heading { max-width: 720px; margin-bottom: 28px; }
+    .section-heading small {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .15em;
+    }
+    h2 {
+      margin: 9px 0 10px;
+      color: var(--navy);
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.045em;
+      line-height: 1.25;
+    }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 16px; }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .feature {
+      min-height: 205px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 12px 34px #10243a08;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .feature:hover { transform: translateY(-4px); box-shadow: 0 18px 38px #10243a12; }
+    .feature-number {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .12em;
+    }
+    .feature h3 { margin: 12px 0 7px; color: var(--navy); font-size: 19px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+    .benefit-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 24px;
+      padding: 22px 25px;
+      border-radius: 15px;
+      background: linear-gradient(110deg, #edf5fb, #eff8f6);
+    }
+    .benefit-strip p { margin: 0; color: var(--navy); font-weight: 800; }
+    .benefit-strip strong { color: #1c6389; }
+    .text-link {
+      color: #174f70;
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+    footer {
+      padding: 25px 24px;
+      background: var(--navy);
+      color: #c7d5e1;
+      font-size: 12px;
+      text-align: center;
+    }
+    footer strong { display: block; margin-bottom: 4px; color: #fff; font-size: 14px; }
+    @media(max-width:760px) {
+      .site-header { padding: 18px; }
+      .brand img { width: 178px; }
+      .header-label { font-size: 10px; }
+      .hero { min-height: 760px; min-height: 100svh; padding: 110px 20px 80px; }
+      .hero::before { width: 110vw; }
+      .hero::after { width: 80vw; }
+      .hero-meta { gap: 8px 15px; font-size: 12px; }
+      .overview { padding: 58px 18px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature { min-height: 0; }
+    }
+    @media(max-width:420px) {
+      body { font-size: 16px; }
+      .header-label { max-width: 100px; text-align: right; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .button { width: 100%; }
+      .hero-meta { flex-direction: column; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#overview">본문 바로가기</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html" aria-label="이룸경영연구소 제안 인덱스">
+        <img src="./logo.png" width="234" height="40" alt="이룸경영연구소">
+      </a>
+      <span class="header-label">HOMEPAGE RENEWAL · 2026</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="eyebrow">IERUM MANAGEMENT RESEARCH INSTITUTE</div>
+        <h1 id="hero-title">연구의 깊이를<br><span>새로운 경험</span>으로</h1>
+        <p class="hero-copy">이룸경영연구소 홈페이지 리뉴얼 제안<br>연구소의 전문성과 성과를 선명하게 전하고, 고객의 다음 행동까지 자연스럽게 연결합니다.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="./이룸경영연구소_홈페이지_리뉴얼_기획안.html">홈페이지 리뉴얼 기획안 보기 <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="#overview">제안 핵심 미리보기 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-meta" aria-label="제안 핵심">
+          <span><strong>8일</strong> 개발 예정</span>
+          <span><strong>1년</strong> 서버·도메인 무료</span>
+          <span><strong>5개월</strong> 기존 사이트 병행 유지</span>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#overview" aria-label="제안 핵심으로 이동">SCROLL TO EXPLORE ↓</a>
+    </section>
+
+    <section class="overview" id="overview" aria-labelledby="overview-title">
+      <div class="container">
+        <div class="section-heading">
+          <small>THE PROPOSAL</small>
+          <h2 id="overview-title">더 신뢰받는 연구소 홈페이지를 위한 제안</h2>
+          <p>새로운 메인 화면부터 기존 사이트의 안전한 이전까지, 꼭 필요한 변화와 운영 혜택을 한눈에 확인하세요.</p>
+        </div>
+        <div class="feature-grid">
+          <a class="feature" href="./이룸경영연구소_홈페이지_리뉴얼_기획안.html#main">
+            <span class="feature-number">01 / EXPERIENCE</span>
+            <h3>메인·서브 화면 리뉴얼</h3>
+            <p>연구 분야와 대표 성과를 직관적으로 보여주고, 주요 페이지 동선과 문의 경험을 개선합니다.</p>
+          </a>
+          <a class="feature" href="./이룸경영연구소_홈페이지_리뉴얼_기획안.html#migration">
+            <span class="feature-number">02 / TRANSITION</span>
+            <h3>도메인 이전·안내</h3>
+            <p>새 도메인 제안과 기존 열린마당 공지 초안, 약 5개월 병행 운영 전략을 담았습니다.</p>
+          </a>
+          <a class="feature" href="./이룸경영연구소_홈페이지_리뉴얼_기획안.html#security">
+            <span class="feature-number">03 / TRUST</span>
+            <h3>보안·운영 체계 강화</h3>
+            <p>HTTPS, 문의·게시판 스팸 방지, 접근성 개선과 문자 알림 운영을 제안합니다.</p>
+          </a>
+        </div>
+        <div class="benefit-strip">
+          <p>추천 도메인 <strong>elmbizlab.co.kr</strong> · 서버·도메인 1년 무료 · 개발 8일 예정</p>
+          <a class="text-link" href="./이룸경영연구소_홈페이지_리뉴얼_기획안.html#benefits">혜택과 일정 자세히 보기 →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>이룸경영연구소 홈페이지 리뉴얼 제안</strong>
+    본 제안은 협의를 위한 기획 초안이며, 도메인 등록 가능 여부와 운영 조건은 계약 전 확인합니다.
+  </footer>
+</body>
+</html>
